@@ -1,6 +1,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
+/* =====================================================
+   01. GLOBAL
+===================================================== */
+
 :root {
   --cream: #f8f4eb;
   --paper: #fffdf8;
@@ -35,15 +39,15 @@ button {
   cursor: pointer;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 4px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 ::selection {
@@ -56,7 +60,9 @@ a:focus-visible {
   overflow: clip;
 }
 
-/* NAVIGATION */
+/* =====================================================
+   02. NAVIGATION
+===================================================== */
 
 .topbar {
   position: sticky;
@@ -164,7 +170,9 @@ a:focus-visible {
   justify-content: center;
 }
 
-/* HERO */
+/* =====================================================
+   03. HERO
+===================================================== */
 
 .hero {
   min-height: 650px;
@@ -423,14 +431,19 @@ a:focus-visible {
   color: white;
 }
 
-/* FLOAT ANIMATION */
-
 @keyframes floating {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
 }
 
-/* BUILDER */
+/* =====================================================
+   04. BUILDER
+===================================================== */
 
 .builder {
   padding: 85px 7% 95px;
@@ -495,7 +508,9 @@ a:focus-visible {
   align-items: stretch;
 }
 
-/* MENU */
+/* =====================================================
+   05. MENU PANEL
+===================================================== */
 
 .menu-panel {
   min-width: 0;
@@ -584,6 +599,10 @@ a:focus-visible {
   font-size: 16px;
 }
 
+/* =====================================================
+   06. MENU CARDS
+===================================================== */
+
 .dish-grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
@@ -597,12 +616,17 @@ a:focus-visible {
   border-radius: 9px;
   background: white;
   color: var(--dark);
-  transition: border .25s,box-shadow .25s,background .25s;
+  transition:
+    border .25s,
+    box-shadow .25s,
+    background .25s,
+    transform .3s ease;
 }
 
 .dish-card:hover {
   border-color: #d8b18a;
   box-shadow: 0 12px 24px #3b2c1c12;
+  transform: translateY(-3px);
 }
 
 .dish-card.dish-selected {
@@ -614,35 +638,62 @@ a:focus-visible {
   opacity: .45;
 }
 
+/* Area foto katalog */
 .dish-photo {
-  height: 145px;
+  height: 155px;
+  padding: 12px;
   position: relative;
-  background-size: cover;
-  background-position: center;
-  background-color: #e5dfd1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center,#fffdf7,#eee8dc);
   cursor: grab;
+  user-select: none;
 }
 
 .dish-photo:active {
   cursor: grabbing;
 }
 
+/* Hilangkan overlay foto lama */
 .dish-photo:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg,#00000015,transparent 45%,#00000015);
+  display: none !important;
 }
 
+/* Foto PNG lauk */
+.dish-catalog-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 7px 8px #51432b20);
+  transition: transform .4s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+
+.dish-card:hover .dish-catalog-image {
+  transform: scale(1.09) rotate(-2deg);
+}
+
+/* Badge kategori */
 .dish-category,
 .dish-count-badge {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: 10px;
   padding: 6px 9px;
   border-radius: 30px;
-  background: rgba(255,253,248,.93);
+  background: rgba(255,253,248,.95);
   color: var(--dark);
   font-size: 8px;
   font-weight: 700;
@@ -658,7 +709,9 @@ a:focus-visible {
   color: white;
 }
 
+/* Detail menu */
 .dish-card-info {
+  min-height: 105px;
   padding: 12px 13px 14px;
   display: flex;
   align-items: flex-end;
@@ -680,6 +733,7 @@ a:focus-visible {
   margin: 5px 0 8px;
   color: #999382;
   font-size: 9px;
+  line-height: 1.5;
 }
 
 .dish-description strong {
@@ -692,6 +746,7 @@ a:focus-visible {
   font-size: 8px;
 }
 
+/* Quantity */
 .dish-quantity {
   flex: none;
   display: flex;
@@ -732,7 +787,9 @@ a:focus-visible {
   border-color: var(--dark);
 }
 
-/* PLATE PANEL */
+/* =====================================================
+   07. PLATE PANEL
+===================================================== */
 
 .plate-panel {
   min-width: 0;
@@ -751,7 +808,8 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(#ffffff13 .7px,transparent .7px);
+  background-image:
+    radial-gradient(#ffffff13 .7px,transparent .7px);
   background-size: 7px 7px;
   opacity: .4;
 }
@@ -799,14 +857,23 @@ a:focus-visible {
   box-shadow: 0 0 0 4px #a5c58a25;
 }
 
+/* =====================================================
+   08. REALISTIC PLATE
+===================================================== */
+
 .plate-drop-zone {
-  min-height: 430px;
+  min-height: 460px;
   margin-top: 16px;
+  padding-bottom: 66px;
+  position: relative;
   display: grid;
   place-items: center;
   border: 1px dashed transparent;
   border-radius: 15px;
-  transition: background .3s,border .3s;
+  transition:
+    background .3s,
+    border .3s;
+  isolation: isolate;
 }
 
 .plate-drop-zone.plate-hover {
@@ -821,21 +888,30 @@ a:focus-visible {
   border-radius: 50%;
   background: #d7c28a19;
   filter: blur(35px);
+  pointer-events: none;
 }
 
+/* Piring keramik */
 .real-plate {
   width: min(88%,380px);
   aspect-ratio: 1;
   padding: 13px;
   position: relative;
   border-radius: 50%;
-  background: linear-gradient(135deg,#fff,#d3d0c5 42%,#fff 70%,#bdbbb1);
+  background: linear-gradient(
+    135deg,
+    #fff,
+    #d3d0c5 42%,
+    #fff 70%,
+    #bdbbb1
+  );
   box-shadow:
     0 30px 40px #151b1255,
     inset 0 0 0 2px white,
     inset 0 0 0 5px #c8c5bb;
 }
 
+/* Area bagian dalam piring */
 .plate-inner {
   width: 100%;
   height: 100%;
@@ -843,93 +919,125 @@ a:focus-visible {
   overflow: hidden;
   border: 5px solid #fdfcf8;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 48%,#fffefa,#e7e3d8 83%);
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      #fffefa,
+      #e7e3d8 83%
+    );
   box-shadow: inset 0 0 0 3px #d6d3c8;
 }
 
-/* REALISTIC RICE BED */
+/* =====================================================
+   09. RICE - NASI PUTIH
+===================================================== */
+
+/*
+  Nasi menggunakan PNG transparan lokal.
+  Ukuran tetap 58%, tidak diubah ketika lauk bertambah.
+*/
 
 .rice-bed {
   position: absolute;
-  width: 64%;
-  height: 61%;
-  left: 18%;
-  top: 20%;
-  overflow: hidden;
-  border-radius: 49% 48% 45% 47%;
-  background:
-    url('https://images.unsplash.com/photo-1516684732162-798a0062be99?w=700&q=90')
-    center/cover;
-  box-shadow:
-    inset 0 0 16px #8b7a5730,
-    0 3px 10px #75664b20;
-}
-
-.rice-bed:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg,#ffffff28,#fff0 65%,#9a89602b);
-}
-
-.rice-grains {
-  position: absolute;
-  inset: 0;
   z-index: 1;
-  opacity: .22;
-  background-image: radial-gradient(#fff 1px,transparent 1.8px);
-  background-size: 9px 7px;
+  width: 58%;
+  height: 58%;
+  left: 21%;
+  top: 21%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
-.rice-bed span {
-  position: absolute;
-  z-index: 2;
-  bottom: 5%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: #877c67;
-  font-size: 7px;
-  font-weight: 800;
-  letter-spacing: .15em;
+.rice-bed img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  mix-blend-mode: multiply;
+  filter: contrast(1.08);
+  pointer-events: none;
+  user-select: none;
 }
 
-/* FOOD DIRECTLY ON RICE, NO MINI PLATE */
+/* =====================================================
+   10. FOOD - LAUK MELINGKAR
+===================================================== */
+
+/*
+  Posisi left dan top berasal dari getPlatePosition()
+  pada page.tsx dan merupakan titik tengah gambar.
+
+  Gunakan CSS translate terpisah agar tidak bentrok
+  dengan transform yang dikontrol Framer Motion.
+*/
 
 .plate-food {
   position: absolute;
+  display: block;
   aspect-ratio: 1;
-  transform: translate(-50%,-50%);
-  cursor: default;
-  filter: drop-shadow(0 5px 6px #30251c55);
+  overflow: visible;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  /* Pusat gambar tepat pada koordinat left/top */
+  translate: -50% -50%;
+
+  filter: drop-shadow(0 5px 7px #30251c40);
+  will-change: transform,opacity;
+  transition: filter .25s ease;
 }
 
+.plate-food:hover {
+  filter: drop-shadow(0 8px 10px #30251c55);
+}
+
+/* PNG transparan lauk */
 .plate-food-image {
+  display: block;
   width: 100%;
   height: 100%;
-  border: 0;
-  border-radius: 42% 48% 43% 48%;
-  background-position: center;
-  background-size: cover;
-  box-shadow: inset 0 0 0 1px #ffffff20;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  user-select: none;
 }
 
+/* Tombol hapus lauk */
 .plate-food-remove {
   position: absolute;
-  z-index: 5;
+  z-index: 20;
   top: -5px;
   right: -5px;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   display: grid;
   place-items: center;
-  border: 0;
+  border: none;
   border-radius: 50%;
   background: var(--red);
   color: white;
   opacity: 0;
   transform: scale(.7);
   transition: .2s;
+  cursor: pointer;
 }
 
 .plate-food:hover .plate-food-remove,
@@ -938,33 +1046,9 @@ a:focus-visible {
   transform: scale(1);
 }
 
-.plate-empty {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: #817c6e;
-  text-align: center;
-}
-
-.plate-empty span {
-  font-size: 36px;
-}
-
-.plate-empty b {
-  font-family: 'Playfair Display',serif;
-  font-size: 16px;
-}
-
-.plate-empty small {
-  max-width: 180px;
-  font-size: 9px;
-  line-height: 1.6;
-}
+/* =====================================================
+   11. DROP AND DRAG
+===================================================== */
 
 .drop-message {
   position: absolute;
@@ -998,7 +1082,53 @@ a:focus-visible {
   color: #e8b777;
 }
 
-/* SELECTED ITEM QUANTITY */
+/* =====================================================
+   12. EMPTY PLATE - TYPEWRITER
+===================================================== */
+
+.plate-empty-prompt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.typewriter-text {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5dfb9;
+  font-family: 'Playfair Display',serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .015em;
+  line-height: 1.5;
+}
+
+.plate-empty-prompt p {
+  margin: 5px 0 0;
+  color: #d0cdbd;
+  font-family: 'DM Sans',sans-serif;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Hilangkan pesan kosong versi lama di dalam piring */
+.plate-inner .plate-empty {
+  display: none !important;
+}
+
+/* =====================================================
+   13. SELECTED ITEM QUANTITY
+===================================================== */
 
 .selected-list {
   padding-top: 17px;
@@ -1072,10 +1202,12 @@ a:focus-visible {
   border-radius: 50%;
   background: transparent;
   color: white;
+  transition: .2s;
 }
 
 .selected-item-quantity button:hover {
   background: var(--red);
+  border-color: var(--red);
 }
 
 .selected-item-quantity b {
@@ -1089,7 +1221,9 @@ a:focus-visible {
   font-size: 10px;
 }
 
-/* TOTAL */
+/* =====================================================
+   14. TOTAL
+===================================================== */
 
 .plate-total {
   margin-top: 21px;
@@ -1147,7 +1281,9 @@ a:focus-visible {
   background: var(--dark);
 }
 
-/* FAVORITES */
+/* =====================================================
+   15. FAVORITES
+===================================================== */
 
 .favourites {
   padding: 95px 9%;
@@ -1187,23 +1323,38 @@ a:focus-visible {
   box-shadow: 0 5px 22px #342d1c0a;
 }
 
+/* Area gambar favorit */
 .favourite-image {
   height: 230px;
   position: relative;
-  background-size: cover;
-  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle,#fffdf7,#e9e1d2);
 }
 
 .favourite-image:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg,#0003,transparent 50%);
+  display: none;
+}
+
+.favourite-food-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 9px #51432b25);
+  transition: transform .4s ease;
+}
+
+.favourite-card:hover .favourite-food-image {
+  transform: scale(1.08) rotate(-2deg);
 }
 
 .favourite-image span {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 14px;
   left: 14px;
   padding: 8px 11px;
@@ -1264,7 +1415,9 @@ a:focus-visible {
   font-weight: 800;
 }
 
-/* VISIT */
+/* =====================================================
+   16. VISIT
+===================================================== */
 
 .visit {
   min-height: 460px;
@@ -1371,7 +1524,9 @@ a:focus-visible {
   text-align: center;
 }
 
-/* FOOTER */
+/* =====================================================
+   17. FOOTER
+===================================================== */
 
 .footer {
   padding: 36px 9% 20px;
@@ -1412,7 +1567,9 @@ a:focus-visible {
   letter-spacing: .12em;
 }
 
-/* TOAST */
+/* =====================================================
+   18. TOAST
+===================================================== */
 
 .toast {
   position: fixed;
@@ -1437,7 +1594,9 @@ a:focus-visible {
   color: #a8c98a;
 }
 
-/* CART */
+/* =====================================================
+   19. CART DRAWER
+===================================================== */
 
 .drawer-backdrop {
   position: fixed;
@@ -1515,16 +1674,19 @@ a:focus-visible {
   width: 85px;
   height: 85px;
   flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   border-radius: 9px;
   background: #eee7d9;
 }
 
-.cart-item-photo div {
+.cart-item-photo img {
   width: 100%;
   height: 100%;
-  background-size: cover;
-  background-position: center;
+  padding: 7px;
+  object-fit: contain;
 }
 
 .cart-item-content {
@@ -1665,7 +1827,9 @@ a:focus-visible {
   font-weight: 700;
 }
 
-/* TABLET */
+/* =====================================================
+   20. TABLET
+===================================================== */
 
 @media (max-width: 1050px) {
   .hero {
@@ -1688,7 +1852,9 @@ a:focus-visible {
   }
 
   .builder-workspace {
-    grid-template-columns: minmax(300px,.9fr) minmax(350px,1.1fr);
+    grid-template-columns:
+      minmax(300px,.9fr)
+      minmax(350px,1.1fr);
     gap: 15px;
   }
 
@@ -1698,11 +1864,11 @@ a:focus-visible {
   }
 
   .dish-photo {
-    height: 120px;
+    height: 125px;
   }
 
   .plate-drop-zone {
-    min-height: 370px;
+    min-height: 390px;
   }
 
   .real-plate {
@@ -1715,7 +1881,9 @@ a:focus-visible {
   }
 }
 
-/* MOBILE */
+/* =====================================================
+   21. MOBILE
+===================================================== */
 
 @media (max-width: 760px) {
   .topbar {
@@ -1847,7 +2015,7 @@ a:focus-visible {
   }
 
   .plate-drop-zone {
-    min-height: 370px;
+    min-height: 390px;
   }
 
   .real-plate {
@@ -1862,6 +2030,18 @@ a:focus-visible {
   .plate-total button {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .plate-empty-prompt {
+    bottom: 7px;
+  }
+
+  .typewriter-text {
+    font-size: 17px;
+  }
+
+  .plate-empty-prompt p {
+    font-size: 9px;
   }
 
   .favourites {
@@ -1933,9 +2113,16 @@ a:focus-visible {
     gap: 12px;
     font-size: 7px;
   }
+
+  .plate-food-remove {
+    opacity: 1;
+    transform: scale(.85);
+  }
 }
 
-/* SMALL MOBILE */
+/* =====================================================
+   22. SMALL MOBILE
+===================================================== */
 
 @media (max-width: 430px) {
   .hero h1 {
@@ -1971,7 +2158,11 @@ a:focus-visible {
   }
 
   .dish-photo {
-    height: 110px;
+    height: 115px;
+  }
+
+  .dish-catalog-image {
+    padding: 3px;
   }
 
   .dish-card-info {
@@ -1990,11 +2181,19 @@ a:focus-visible {
   }
 
   .plate-drop-zone {
-    min-height: 310px;
+    min-height: 330px;
+  }
+
+  .real-plate {
+    width: min(90%,310px);
   }
 
   .plate-total strong {
     font-size: 22px;
+  }
+
+  .typewriter-text {
+    font-size: 15px;
   }
 
   .favourite-grid {
@@ -2020,9 +2219,24 @@ a:focus-visible {
   .footer-bottom span:nth-child(2) {
     display: none;
   }
+
+  .selected-item {
+    gap: 7px;
+  }
+
+  .selected-item>strong {
+    min-width: 60px;
+    font-size: 9px;
+  }
+
+  .selected-item-quantity {
+    gap: 5px;
+  }
 }
 
-/* ACCESSIBILITY */
+/* =====================================================
+   23. ACCESSIBILITY
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -2032,389 +2246,5 @@ a:focus-visible {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
-  }
-}
-
-/* Nasi putih tanpa background visual */
-.rice-bed {
-  position: absolute;
-  width: 76%;
-  height: 76%;
-  left: 12%;
-  top: 12%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: transparent !important;
-  overflow: visible !important;
-}
-
-.rice-bed img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  mix-blend-mode: multiply;
-  filter: contrast(1.08);
-  pointer-events: none;
-}
-
-.plate-drop-zone {
-  position: relative;
-  padding-bottom: 66px;
-}
-
-.plate-empty-prompt {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 8px;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  pointer-events: none;
-}
-
-.typewriter-text {
-  min-height: 30px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #f5dfb9;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: .015em;
-  line-height: 1.5;
-}
-
-.typing-cursor {
-  width: 2px;
-  height: 21px;
-  display: inline-block;
-  margin-left: 4px;
-  background: #e8b777;
-  animation: namiCursorBlink .65s steps(2, start) infinite;
-}
-
-@keyframes namiCursorBlink {
-  to {
-    visibility: hidden;
-  }
-}
-
-.plate-empty-prompt p {
-  margin: 5px 0 0;
-  color: #d0cdbd;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-@media (max-width: 760px) {
-  .plate-drop-zone {
-    padding-bottom: 62px;
-  }
-
-  .typewriter-text {
-    font-size: 17px;
-  }
-}
-
-@media (max-width: 430px) {
-  .plate-drop-zone {
-    padding-bottom: 58px;
-  }
-
-  .typewriter-text {
-    font-size: 15px;
-  }
-}
-
-/* =========================================
-   NAMI MENU IMAGE FIX
-   Menggunakan PNG transparan hasil generate
-========================================= */
-
-.dish-photo {
-  position: relative;
-  height: 155px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at center, #fffdf7, #eee8dc);
-  cursor: grab;
-}
-
-.dish-photo:active {
-  cursor: grabbing;
-}
-
-.dish-photo::after {
-  display: none !important;
-}
-
-.dish-catalog-image {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 12px;
-  object-fit: contain;
-  object-position: center;
-  background: transparent;
-  filter: drop-shadow(0 7px 8px #51432b20);
-  transition: transform .4s cubic-bezier(.22,1,.36,1);
-  pointer-events: none;
-}
-
-.dish-card:hover .dish-catalog-image {
-  transform: scale(1.09) rotate(-2deg);
-}
-
-.dish-category,
-.dish-count-badge {
-  z-index: 3;
-}
-
-/* =========================================
-   PLATE - LAUK MENGELILINGI NASI
-========================================= */
-
-.plate-drop-zone {
-  min-height: 480px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-}
-
-.real-plate {
-  width: min(90%, 410px);
-  aspect-ratio: 1;
-  padding: 13px;
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    #ffffff,
-    #d8d5ca 35%,
-    #ffffff 65%,
-    #c6c3b9
-  );
-  box-shadow:
-    0 25px 45px #111a1245,
-    inset 0 0 0 2px #fff,
-    inset 0 0 0 5px #d1cec3;
-}
-
-.plate-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 5px solid #fffefa;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    #fffef9 0%,
-    #f2efe5 72%,
-    #e4e0d5 100%
-  );
-  box-shadow: inset 0 0 0 2px #dedbd1;
-}
-
-/* NASI DIPERKECIL DAN DILETAKKAN DI TENGAH */
-
-.rice-bed {
-  position: absolute;
-  z-index: 1;
-  width: 58%;
-  height: 58%;
-  left: 21%;
-  top: 21%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: visible;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-}
-
-.rice-bed img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 5px 7px #75664b25);
-  pointer-events: none;
-}
-
-/* LAUK DI TEPI NASI */
-
-.plate-food {
-  position: absolute;
-  display: block;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  filter: drop-shadow(0 5px 7px #30251c40);
-  transition: filter .25s;
-}
-
-.plate-food:hover {
-  filter: drop-shadow(0 8px 10px #30251c60);
-}
-
-.plate-food-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* HAPUS LAUK LANGSUNG DARI PIRING */
-
-.plate-food-remove {
-  position: absolute;
-  z-index: 10;
-  top: -5px;
-  right: -5px;
-  width: 21px;
-  height: 21px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: #bd543b;
-  color: white;
-  opacity: 0;
-  transform: scale(.7);
-  transition: .2s;
-  cursor: pointer;
-}
-
-.plate-food:hover .plate-food-remove,
-.plate-food-remove:focus-visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* =========================================
-   FAVORITE MENU IMAGE
-========================================= */
-
-.favourite-image {
-  height: 230px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  background: radial-gradient(circle, #fffdf7, #e9e1d2);
-}
-
-.favourite-food-image {
-  width: 100%;
-  height: 100%;
-  padding: 18px;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 9px #51432b25);
-  transition: transform .4s ease;
-}
-
-.favourite-card:hover .favourite-food-image {
-  transform: scale(1.08) rotate(-2deg);
-}
-
-/* =========================================
-   CART IMAGE
-========================================= */
-
-.cart-item-photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: #f0e9dc;
-}
-
-.cart-item-photo img {
-  width: 100%;
-  height: 100%;
-  padding: 7px;
-  object-fit: contain;
-}
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 760px) {
-  .dish-photo {
-    height: 135px;
-  }
-
-  .plate-drop-zone {
-    min-height: 390px;
-  }
-
-  .real-plate {
-    width: min(88%, 360px);
-  }
-
-  .rice-bed {
-    width: 58%;
-    height: 58%;
-    left: 21%;
-    top: 21%;
-  }
-
-  .favourite-image {
-    height: 190px;
-  }
-}
-
-@media (max-width: 430px) {
-  .dish-photo {
-    height: 115px;
-  }
-
-  .plate-drop-zone {
-    min-height: 330px;
-  }
-
-  .real-plate {
-    width: min(90%, 310px);
-  }
-
-  .favourite-image {
-    height: 200px;
   }
 }
