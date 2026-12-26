@@ -468,11 +468,16 @@ export default function HomePage() {
       ====================================== */}
       <header className="topbar">
         <a href="#home" className="brand">
-          <span className="brand-icon">n.</span>
-          <span>
-            NAMI<span className="brand-dot">.</span>
-          </span>
-        </a>
+            <img
+              src="/nami-mark.svg"
+              alt="Nami Logo"
+              className="brand-mark"
+            />
+
+            <span className="brand-word">
+              NAMI<span className="brand-dot">.</span>
+            </span>
+          </a>
 
         <nav className={`nav-links ${mobileMenuOpen ? 'nav-open' : ''}`}>
           <a
