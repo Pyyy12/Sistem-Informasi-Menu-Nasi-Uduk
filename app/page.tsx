@@ -30,6 +30,9 @@ type CartItem = {
   qty: number;
 };
 
+const RICE_PRICE = 10000;
+const EMPTY_MESSAGE = 'Silakan racik piringmu...';
+
 const categories = [
   'Semua',
   'Lauk utama',
@@ -68,24 +71,30 @@ const slides = [
   },
 ];
 
-const RICE_PRICE = 10000;
-
+/*
+ * Posisi lauk mengelilingi nasi.
+ * Delapan posisi pertama berada di lingkaran luar.
+ * Delapan posisi berikutnya untuk tambahan lauk.
+ */
 const PLATE_POSITIONS = [
-  { x: 25, y: 25, size: 22 },
-  { x: 50, y: 19, size: 21 },
-  { x: 75, y: 26, size: 22 },
-  { x: 21, y: 51, size: 22 },
-  { x: 49, y: 43, size: 23 },
-  { x: 78, y: 52, size: 22 },
-  { x: 34, y: 75, size: 21 },
-  { x: 65, y: 77, size: 21 },
-  { x: 51, y: 64, size: 20 },
-  { x: 14, y: 39, size: 18 },
-  { x: 86, y: 39, size: 18 },
-  { x: 50, y: 88, size: 18 },
-];
+  { x: 50, y: 13, size: 18 },
+  { x: 76, y: 24, size: 18 },
+  { x: 87, y: 50, size: 18 },
+  { x: 76, y: 76, size: 18 },
+  { x: 50, y: 87, size: 18 },
+  { x: 24, y: 76, size: 18 },
+  { x: 13, y: 50, size: 18 },
+  { x: 24, y: 24, size: 18 },
 
-const EMPTY_MESSAGE = 'Silakan racik piringmu...';
+  { x: 50, y: 10, size: 13 },
+  { x: 79, y: 21, size: 13 },
+  { x: 90, y: 50, size: 13 },
+  { x: 79, y: 79, size: 13 },
+  { x: 50, y: 90, size: 13 },
+  { x: 21, y: 79, size: 13 },
+  { x: 10, y: 50, size: 13 },
+  { x: 21, y: 21, size: 13 },
+];
 
 function getDishPrice(quantities: Quantities) {
   return sideDishes.reduce(
@@ -124,8 +133,6 @@ export default function HomePage() {
   const [draggingId, setDraggingId] = useState('');
   const [isOverPlate, setIsOverPlate] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // State untuk animasi mengetik dan menghapus.
   const [typedCount, setTypedCount] = useState(0);
 
   const chosen = useMemo(
@@ -169,7 +176,7 @@ export default function HomePage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // NOTIFIKASI
+  // NOTIFICATION
   useEffect(() => {
     if (!notice) return;
 
@@ -180,12 +187,8 @@ export default function HomePage() {
     return () => window.clearTimeout(timer);
   }, [notice]);
 
-  // =========================================
-  // TYPEWRITER LOOPING TANPA HENTI
-  // Mengetik -> Jeda -> Menghapus -> Mengulang
-  // =========================================
+  // TYPEWRITER LOOPING
   useEffect(() => {
-    // Jika ada lauk, hentikan animasi.
     if (selectedCount > 0) {
       setTypedCount(0);
       return;
@@ -193,11 +196,9 @@ export default function HomePage() {
 
     let current = 0;
     let deleting = false;
-
     let timer: ReturnType<typeof setTimeout>;
 
-    // MENGETIK HURUF
-    const typeNextCharacter = () => {
+    function typeNextCharacter() {
       if (deleting) return;
 
       current = Math.min(
@@ -207,8 +208,6 @@ export default function HomePage() {
 
       setTypedCount(current);
 
-      // Jika semua huruf sudah muncul,
-      // tunggu sebentar sebelum menghapus.
       if (current >= EMPTY_MESSAGE.length) {
         timer = setTimeout(() => {
           deleting = true;
@@ -218,23 +217,15 @@ export default function HomePage() {
         return;
       }
 
-      // Kecepatan mengetik.
-      timer = setTimeout(
-        typeNextCharacter,
-        55
-      );
-    };
+      timer = setTimeout(typeNextCharacter, 55);
+    }
 
-    // MENGHAPUS HURUF
-    const deleteNextCharacter = () => {
+    function deleteNextCharacter() {
       if (!deleting) return;
 
       current = Math.max(current - 1, 0);
-
       setTypedCount(current);
 
-      // Jika tulisan sudah kosong,
-      // tunggu sebentar lalu mulai mengetik lagi.
       if (current <= 0) {
         timer = setTimeout(() => {
           deleting = false;
@@ -244,24 +235,12 @@ export default function HomePage() {
         return;
       }
 
-      // Kecepatan menghapus.
-      timer = setTimeout(
-        deleteNextCharacter,
-        28
-      );
-    };
+      timer = setTimeout(deleteNextCharacter, 28);
+    }
 
-    // Jeda awal sebelum mulai mengetik.
-    timer = setTimeout(
-      typeNextCharacter,
-      250
-    );
+    timer = setTimeout(typeNextCharacter, 250);
 
-    // Bersihkan timer saat komponen berubah
-    // atau ketika lauk mulai dipilih.
-    return () => {
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, [selectedCount]);
 
   // TAMBAH LAUK
@@ -305,11 +284,11 @@ export default function HomePage() {
   }
 
   function handleDragLeave(event: DragEvent<HTMLDivElement>) {
-    const nextTarget = event.relatedTarget;
+    const target = event.relatedTarget;
 
     if (
-      !(nextTarget instanceof Node) ||
-      !event.currentTarget.contains(nextTarget)
+      !(target instanceof Node) ||
+      !event.currentTarget.contains(target)
     ) {
       setIsOverPlate(false);
     }
@@ -319,13 +298,10 @@ export default function HomePage() {
     event.preventDefault();
 
     const id = event.dataTransfer.getData('text/plain');
+    const dish = sideDishes.find((item) => item.id === id);
 
     setDraggingId('');
     setIsOverPlate(false);
-
-    const dish = sideDishes.find(
-      (item) => item.id === id
-    );
 
     if (!dish) return;
 
@@ -388,7 +364,7 @@ export default function HomePage() {
     setMobileMenuOpen(false);
   }
 
-  // SETIAP PORSI MENJADI SATU POTONGAN LAUK
+  // SATU QUANTITY = SATU ITEM VISUAL
   const platePieces = chosen.flatMap((dish) =>
     Array.from(
       { length: quantities[dish.id] || 0 },
@@ -417,10 +393,7 @@ export default function HomePage() {
         </nav>
 
         <div className="nav-actions">
-          <button
-            className="bag-button"
-            onClick={() => setCartOpen(true)}
-          >
+          <button className="bag-button" onClick={() => setCartOpen(true)}>
             <ShoppingBag size={18} />
             <span>Keranjang</span>
             <b>{cartCount}</b>
@@ -429,35 +402,23 @@ export default function HomePage() {
           <button
             className="mobile-menu-button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Buka navigasi"
+            aria-label="Buka menu"
           >
             {mobileMenuOpen ? <X /> : <span>☰</span>}
           </button>
         </div>
       </header>
 
-      {/* HERO SLIDER */}
+      {/* HERO */}
       <section className="hero" id="home">
         <div className="hero-content">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide}
               className="hero-copy"
-              initial={{
-                opacity: 0,
-                y: 28,
-                filter: 'blur(5px)',
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                filter: 'blur(0px)',
-              }}
-              exit={{
-                opacity: 0,
-                y: -20,
-                filter: 'blur(4px)',
-              }}
+              initial={{ opacity: 0, y: 28, filter: 'blur(5px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -20, filter: 'blur(4px)' }}
               transition={{
                 duration: 0.7,
                 ease: [0.22, 1, 0.36, 1],
@@ -479,10 +440,7 @@ export default function HomePage() {
               </p>
 
               <div className="hero-buttons">
-                <button
-                  className="button-primary"
-                  onClick={goToBuilder}
-                >
+                <button className="button-primary" onClick={goToBuilder}>
                   Yuk, racik sekarang
                   <ArrowRight size={17} />
                 </button>
@@ -509,21 +467,9 @@ export default function HomePage() {
               style={{
                 backgroundImage: `url("${slides[slide].image}")`,
               }}
-              initial={{
-                opacity: 0,
-                scale: 1.08,
-                rotate: 3,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                rotate: 0,
-              }}
-              exit={{
-                opacity: 0,
-                scale: 0.94,
-                rotate: -2,
-              }}
+              initial={{ opacity: 0, scale: 1.08, rotate: 3 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.94, rotate: -2 }}
               transition={{ duration: 0.9 }}
             />
           </AnimatePresence>
@@ -577,11 +523,7 @@ export default function HomePage() {
         <div className="builder-heading">
           <div>
             <span className="section-kicker">YOUR FOOD, YOUR WAY</span>
-
-            <h2>
-              Racik <em>sesukamu.</em>
-            </h2>
-
+            <h2>Racik <em>sesukamu.</em></h2>
             <p>
               Mau satu, dua, atau lima tahu? Semua bisa.
               Pilih sebanyak yang kamu mau!
@@ -590,15 +532,13 @@ export default function HomePage() {
 
           <div className="builder-counter">
             <span>TOTAL PORSI LAUK</span>
-            <strong>
-              {selectedCount.toString().padStart(2, '0')}
-            </strong>
+            <strong>{selectedCount.toString().padStart(2, '0')}</strong>
           </div>
         </div>
 
         <div className="builder-workspace">
 
-          {/* MENU PANEL */}
+          {/* DAFTAR MENU */}
           <aside className="menu-panel">
             <div className="menu-panel-heading">
               <div>
@@ -615,9 +555,7 @@ export default function HomePage() {
               {categories.map((category) => (
                 <button
                   key={category}
-                  className={
-                    activeCategory === category ? 'active' : ''
-                  }
+                  className={activeCategory === category ? 'active' : ''}
                   onClick={() => setActiveCategory(category)}
                 >
                   {category}
@@ -648,6 +586,7 @@ export default function HomePage() {
                         delay: index * 0.045,
                       }}
                     >
+                      {/* FOTO PNG TRANSPARAN */}
                       <div
                         className="dish-photo"
                         draggable={true}
@@ -655,10 +594,14 @@ export default function HomePage() {
                           handleDragStart(event, dish.id)
                         }
                         onDragEnd={() => setDraggingId('')}
-                        style={{
-                          backgroundImage: `url("${dish.image}")`,
-                        }}
                       >
+                        <img
+                          className="dish-catalog-image"
+                          src={dish.plateImage}
+                          alt={dish.name}
+                          draggable={false}
+                        />
+
                         <span className="dish-category">
                           {dish.category}
                         </span>
@@ -674,11 +617,7 @@ export default function HomePage() {
                         <div className="dish-description">
                           <h4>{dish.name}</h4>
                           <p>{dish.description}</p>
-
-                          <strong>
-                            {formatRupiah(dish.price)}
-                          </strong>
-
+                          <strong>{formatRupiah(dish.price)}</strong>
                           <small> / porsi</small>
                         </div>
 
@@ -714,13 +653,11 @@ export default function HomePage() {
             </div>
           </aside>
 
-          {/* PLATE PANEL */}
+          {/* PIRING */}
           <div className="plate-panel">
             <div className="plate-panel-top">
               <div>
-                <span className="small-label">
-                  THIS IS YOUR CREATION
-                </span>
+                <span className="small-label">THIS IS YOUR CREATION</span>
                 <h3>Racik <em>sesukamu.</em></h3>
               </div>
 
@@ -752,7 +689,7 @@ export default function HomePage() {
               >
                 <div className="plate-inner">
 
-                  {/* NASI PUTIH */}
+                  {/* NASI DI TENGAH */}
                   <div className="rice-bed">
                     <img
                       src="/images/menu/nasi-putih-cutout.png"
@@ -761,7 +698,7 @@ export default function HomePage() {
                     />
                   </div>
 
-                  {/* LAUK */}
+                  {/* LAUK MENGELILINGI NASI */}
                   <AnimatePresence>
                     {platePieces.map((piece, index) => {
                       const position =
@@ -781,9 +718,9 @@ export default function HomePage() {
                           }}
                           initial={{
                             opacity: 0,
-                            scale: 0.25,
-                            y: -35,
-                            rotate: -15,
+                            scale: 0.3,
+                            y: -25,
+                            rotate: -12,
                           }}
                           animate={{
                             opacity: 1,
@@ -793,7 +730,7 @@ export default function HomePage() {
                           }}
                           exit={{
                             opacity: 0,
-                            scale: 0.25,
+                            scale: 0.3,
                             y: 20,
                           }}
                           transition={{
@@ -825,35 +762,23 @@ export default function HomePage() {
                 </div>
               </motion.div>
 
-              {/* TYPEWRITER LOOPING */}
+              {/* TYPEWRITER BERULANG */}
               <AnimatePresence mode="wait">
                 {selectedCount === 0 && (
                   <motion.div
                     key="empty-typing"
                     className="plate-empty-prompt"
-                    initial={{
-                      opacity: 0,
-                      y: 12,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    exit={{
-                      opacity: 0,
-                      y: 8,
-                    }}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.35 }}
                   >
                     <div
-  className="typewriter-text"
-  aria-label={EMPTY_MESSAGE}
-  aria-live="polite"
->
-  <span>
-    {EMPTY_MESSAGE.slice(0, typedCount)}
-  </span>
-</div>
+                      className="typewriter-text"
+                      aria-label={EMPTY_MESSAGE}
+                    >
+                      {EMPTY_MESSAGE.slice(0, typedCount)}
+                    </div>
 
                     <p>
                       Pilih lauk favoritmu dari menu di sebelah kiri.
@@ -882,7 +807,7 @@ export default function HomePage() {
               Setiap potongan lauk bisa dikurangi langsung dari piring.
             </div>
 
-            {/* RINCIAN LAUK */}
+            {/* RINCIAN PESANAN */}
             <div className="selected-list">
               <div className="selected-list-heading">
                 <span>ISI PIRINGMU</span>
@@ -948,9 +873,7 @@ export default function HomePage() {
       <section className="favourites" id="favourites">
         <div className="favourite-heading">
           <div>
-            <span className="section-kicker">
-              DARI DAPUR NAMI
-            </span>
+            <span className="section-kicker">DARI DAPUR NAMI</span>
             <h2>Yang paling <em>disuka.</em></h2>
           </div>
 
@@ -969,12 +892,13 @@ export default function HomePage() {
               whileHover={{ y: -7 }}
               transition={{ duration: 0.3 }}
             >
-              <div
-                className="favourite-image"
-                style={{
-                  backgroundImage: `url("${dish.image}")`,
-                }}
-              >
+              <div className="favourite-image">
+                <img
+                  src={dish.plateImage}
+                  alt={dish.name}
+                  className="favourite-food-image"
+                />
+
                 <span>
                   {index === 0 ? 'BEST SELLER' : 'FAVORIT NAMI'}
                 </span>
@@ -1079,7 +1003,7 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* TOAST */}
+      {/* NOTIFICATION */}
       <AnimatePresence>
         {notice && (
           <motion.div
@@ -1119,9 +1043,7 @@ export default function HomePage() {
             >
               <div className="drawer-head">
                 <div>
-                  <span className="section-kicker">
-                    NAMI KITCHEN
-                  </span>
+                  <span className="section-kicker">NAMI KITCHEN</span>
                   <h3>Keranjang <em>kamu.</em></h3>
                   <p>{cartCount} pesanan</p>
                 </div>
@@ -1146,10 +1068,9 @@ export default function HomePage() {
                       return (
                         <div className="cart-item" key={item.id}>
                           <div className="cart-item-photo">
-                            <div
-                              style={{
-                                backgroundImage: `url("${items[0]?.image || ''}")`,
-                              }}
+                            <img
+                              src={items[0]?.plateImage || ''}
+                              alt="Foto pesanan"
                             />
                           </div>
 
@@ -1171,7 +1092,9 @@ export default function HomePage() {
 
                             <div className="qty-control">
                               <button
-                                onClick={() => updateCartQty(item.id, -1)}
+                                onClick={() =>
+                                  updateCartQty(item.id, -1)
+                                }
                               >
                                 <Minus size={13} />
                               </button>
@@ -1179,7 +1102,9 @@ export default function HomePage() {
                               <span>{item.qty}</span>
 
                               <button
-                                onClick={() => updateCartQty(item.id, 1)}
+                                onClick={() =>
+                                  updateCartQty(item.id, 1)
+                                }
                               >
                                 <Plus size={13} />
                               </button>
